@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+  
+  <title>Frontend Mentor | Clipboard landing page</title>
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    
+
+    body{
+      font-family: "Bai Jamjuree", sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
+    .hero{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .headerimg{
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .intro{
+      padding-top: 130px;
+      max-width: 560px;
+      
+    }.intro img{
+      width: 100px;
+      padding-bottom: 20px;
+    }
+    h1{
+      color: hsl(210, 10%, 33%);
+      font-size: 36px;
+      margin-bottom: 0;
+      font-weight: 600;
+    }
+    .p{
+      color: hsl(201, 11%, 66%);
+      line-height: 1.8rem;
+    }
+    .bgmobile{
+      display: none;
+    }
+    .btn{
+      padding: 10px;
+      padding-left: 25px;
+      padding-right: 25px;
+      border-radius: 25px;
+      border: none;
+      
+      color: white;
+      font-family: "Bai Jamjuree", sans-serif;
+      cursor: pointer;
+      margin: 20px 3px;
+    }
+    .iosbtn:hover{
+      transition: 0.4s;
+      background-color: hsl(171, 66%, 50%);
+    }
+    .macbtn:hover{
+      transition: 0.4s;
+      background-color: hsla(233, 97%, 70%, 0.747);
+    }
+    .iosbtn{
+      background-color: hsl(171, 66%, 44%);
+      box-shadow: 5px 10px 10px rgba(23, 255, 185, 0.2);
+      border-bottom: 2px solid hsl(171, 99%, 29%);
+    }
+    .macbtn{
+      background-color: hsl(233, 100%, 69%);
+      box-shadow: 5px 5px 5px rgba(0, 0, 0, .1);
+      border-bottom: 2px solid hwb(233 27% 3%);
+    }
+    
+    .features{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .snippets{
+      max-width: 620px;
+      line-height: 1.6rem;
+    }
+    h2{
+      color: hsl(210, 10%, 33%);
+      font-weight: 600;
+      margin-bottom: 0px;
+      font-size: 30px;
+    }
+    .featurescont{
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-top: 50px;
+      margin-bottom: 50px;  
+      margin-left: 50px;
+    }.featureslist{
+      position: relative;
+      max-width: 300px;
+      text-align: left;
+      line-height: 1.6rem; 
+      left: -100px;
+    }.computer img{
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      left: -200px;
+    }
+    .featureslist div{
+      margin-bottom: 50px;
+    }
+    h3{
+      color: hsl(210, 10%, 33%);
+      margin-bottom: 5px;
+    }.fpara{
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .access{
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      align-items: center;
+      margin: 70px auto;
+      gap: 80px;
+    }
+    .clipanyw{
+      max-width: 620px;
+      line-height: 1.6rem;
+    }
+    .devices img{
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .supercont{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 60px;
+    }
+    .supercharge{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tools{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 100px;
+    }
+    .toolsp{
+      max-width: 350px;
+      line-height: 1.8rem;
+    }
+    .tools img{
+      margin-bottom: 15px;
+    }
+    .companies{
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      margin: 120px;
+      gap: 100px;
+      
+    }.companies img{
+      
+    }
+    .os{
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 100px;
+    }.oscont{
+      max-width: 620px;
+    }
+    footer{
+      position: relative;
+      display: flex;
+      background-color: hsla(0, 100%, 98%, 0.582);
+      color: hsl(210, 10%, 33%);
+      padding: 50px;
+      gap: 40px;
+      justify-content: space-around;
+      align-items: center;
+      flex-wrap: wrap;
+
+    }
+    .logofooter img{
+      max-width: 64px;
+    }
+    .links{
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px 60px;
+      left: -50px;
+    }.links div{
+      padding-right: 10px;
+    }
+    .socials{
+      display: flex;
+      gap: 30px;
+    }
+    .attribution{
+      position: relative;
+      font-size: 11px; text-align: center; 
+      left: 50%;
+      bottom: 0;
+      transform: translateX(-50%);
+      
+    }
+    .attribution a {
+      color: hsl(228, 45%, 44%); 
+    }
+
+    
+    @media (max-width: 992px){
+      .featurescont{
+        left: -30px;
+      }
+      .featureslist{
+        left: -50px;
+      }
+      .computer img{
+        left: -150px;
+      }
+    }
+    @media (max-width: 768px){
+      .featurescont{
+        left: -30px;
+        gap: 50px;
+        
+      }
+      .computer img{
+        width: 120%;
+        left: -120px;
+      }
+      .featureslist{
+        left: 0px;
+        padding: 0 20px;
+        
+      }
+      .featureslist div{
+        margin-bottom: 30px;
+      }
+    }
+
+    @media (max-width: 576px){
+      .computer img{
+        left: -20px;
+      }
+      .tools{
+        gap: 50px;
+      }
+    }
+    @media (max-width: 375px){
+      .intro{
+        max-width: 340px;
+      }
+      .intro img{
+        width: 140px;
+        padding-bottom: 35px;
+      }
+      h1{
+        font-size: 32px;
+      }
+      .btn{
+        padding: 12px;
+        width: 90%;
+        margin: 10px;
+        font-size: 16px;
+      }
+      .parahero{
+        line-height: 1.6rem;
+        margin-bottom: 30px;
+      }
+      .bgdesktop{
+        display: none;
+      }.bgmobile{
+        display: block;
+        margin: 0;
+      }
+      .snippets{
+        width: 300px;
+      }
+      .featurescont{
+        flex-direction: column;
+      }
+      .featureslist{
+        text-align: center;
+      }
+      .computer img{
+        width: 100%;
+        left: 0px;
+      }
+      .keeptrack{
+        font-size: 27px;
+        line-height: 2rem;
+      }
+      .access{
+        gap: 40px;
+      }
+      .clipanyw{
+        max-width: 300px;
+      }
+      .devices img{
+        max-width: 350px;
+      }
+      .tools{
+        flex-direction: column;
+        text-align: center;
+      }.toolsp{
+        max-width: 300px;
+      }
+      .companies{
+        gap: 70px;
+      }
+      .os{
+        margin: 150px auto;
+      }
+      .oscont{
+        max-width: 310px;
+      }
+      footer{
+        flex-direction: column;
+        text-align: center;
+      }
+      .links{
+        grid-template-columns: 1fr;
+        left: 0px;
+        gap: 30px;
+      }
+      .socials{
+        margin: 20px;
+      }
+    }
+    
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="headerimg">
+      <img src="./images/bg-header-desktop.png" alt="desktopbg" class="bgdesktop">
+      <img src="./images/bg-header-mobile.png" alt="mobilebg" class="bgmobile">
+    </div>
+    <div class="intro">
+        <img src="./images/logo.svg" alt="">
+        <h1>A history of everything you copy</h1>
+        <p class="p parahero">Clipboard allows you to track and organize everything you 
+        copy. Instantly access your clipboard on all your devices.</p>
+
+        <div class="buttons">
+          <button class="iosbtn btn">Download for iOS</button>
+          <button class="macbtn btn">Download for Mac</button>
+        </div> 
+    </div>
+  </header>
+  <section class="features">
+    <div class="snippets">
+      <h2 class="keeptrack">Keep track of your snippets</h2>
+
+      <p class="p paras">Clipboard instantly stores any item you copy in the cloud, 
+      meaning you can access your snippets immediately on all your 
+      devices. Our Mac and iOS apps will help you organize everything.</p>
+    </div>
+      <div class="featurescont">
+        <div class="computer">
+          <img src="./images/image-computer.png" alt="computer">
+        </div>
+        <div class="featureslist">
+          <div>
+            <h3>Quick Search</h3>
+            <p class="p fpara">Easily search your snippets by content, category, web address, application, and more.</p>
+          </div>
+          <div>
+            <h3>iCloud Sync</h3>
+            <p class="p fpara">Instantly saves and syncs snippets across all your devices.</p>
+          </div>
+          <div>
+            <h3>Complete History</h3>
+            <p class="p fpara">Retrieve any snippets from the first moment you started using the app.</p>
+          </div>
+        </div>
+      </div> 
+  </section>
+
+  <section class="access">
+    <div class="clipanyw">
+      <h2>Access Clipboard anywhere</h2>
+      <p class="p">Whether you’re on the go, or at your computer, you can access all your Clipboard 
+      snippets in a few simple clicks.</p>
+    </div>
+    <div class="devices">
+      <img src="./images/image-devices.png" alt="devices">
+    </div>
+  </section>
+
+  <section class="supercont">
+    <div class="supercharge">
+      <h2>Supercharge your workflow</h2>
+      <p class="p toolsp">We’ve got the tools to boost your productivity.</p>
+    </div>
+    <div class="tools">
+      <div>
+        <img src="./images/icon-blacklist.svg" alt="">
+        <h3>Create blacklists</h3>
+        <p class="p toolsp">Ensure sensitive information never makes its way to your clipboard by excluding certain sources.</p>
+      </div>
+      <div>
+        <img src="./images/icon-text.svg" alt="">
+        <h3>Plain text snippets</h3>
+        <p class="p toolsp">Remove unwanted formatting from copied text for a consistent look.</p>
+      </div>
+      <div>
+        <img src="./images/icon-preview.svg" alt="">
+        <h3>Sneak preview</h3>
+        <p class="p toolsp">Quick preview of all snippets on your Clipboard for easy access.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="companies">
+    <img src="./images/logo-google.png" alt="logogoogle">
+    <img src="./images/logo-ibm.png" alt="logoibm">
+    <img src="./images/logo-microsoft.png" alt="logo-microsoft">
+    <img src="./images/logo-hp.png" alt="logohp">
+    <img src="./images/logo-vector-graphics.png" alt="logovectorgraphics">
+  </section>
+
+  
+
+  
+  <section class="os">
+    <div class="oscont">
+      <h2>Clipboard for iOS and Mac OS</h2>
+      <p class="p">Available for free on the App Store. Download for Mac or iOS, sync with iCloud 
+      and you’re ready to start adding to your clipboard.</p>
+      <div class="buttons">
+          <button class="iosbtn btn">Download for iOS</button>
+          <button class="macbtn btn">Download for Mac</button>
+      </div> 
+    </div>
+  </section>
+
+ 
+  
+  
+  <footer>
+    <div class="logofooter">
+      <img src="./images/logo.svg" alt="logo">
+    </div>
+    <div class="links">
+      <a>FAQs</a>
+      <a>Contact Us</a>
+      <a>Privacy Policy</a>
+      <a>Press Kit</a>
+      <a>Install Guide</a>
+    </div>
+    <div class="socials">
+      <img src="./images/icon-facebook.svg" alt="fblogo">
+      <img src="./images/icon-twitter.svg" alt="twtlogo">
+      <img src="./images/icon-instagram.svg" alt="instalogo">
+    </div>
+
+    
+  </footer>
+  <p class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
+      Coded by <a href="#">Aimin</a>.
+    </p>
+</body>
+</html>
